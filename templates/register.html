@@ -1,0 +1,22 @@
+<html lang = "en">
+    <head>
+        <meta charset="UTF-8">
+        <title>REGISTER</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='/style.css') }}">
+    </head>
+    <body>
+        <h1>CREATE AN ACCOUNT</h1>
+
+        <form action = "/register" method="post">
+            <label for = "username" > username:</label>
+            <input type="text" name = "username" id = "username" required>
+
+            <label for = "password" > password: </label>
+            <input type = "password" id = "password" name = "password" required>
+
+            <button type = "submit"> CREATE ACCOUNT</button>
+        </form>
+
+        <p> Déjà un compte ? <a href="/login">login</a> </p>
+    </body>
+</html>

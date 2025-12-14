@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ticket #{{ ticket.id }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='/style.css') }}">
+  </head>
+  <body>
+    <h1>Ticket #{{ ticket.id }} - {{ ticket.title }}</h1>
+
+    <a href="/tickets">← BACK TO THE LIST</a>
+
+    <div style="margin-top: 20px; padding: 15px; border: 1px solid #ccc">
+      <p><strong>Statut :</strong> {{ ticket.status }}</p>
+      <p><strong>Date Creation :</strong> {{ ticket.created_at }}</p>
+
+      <h3>Description :</h3>
+      <p>{{ ticket.description }}</p>
+    </div>
+    
+    <div style="margin-top: 20px">
+      <h3>💬 Comments</h3>
+
+      <form action="/add_comment/{{ ticket.id }}" method="post">
+        <textarea
+          name="comment_text"
+          rows="3"
+          placeholder="Add  comment..."
+          style="width: 100%"
+          required
+        ></textarea>
+        <br />
+        <button type="submit">📤 Ajouter le commentaire</button>
+      </form>
+
+      <!-- comments lists -->
+      <div style="margin-top: 15px">
+        {% for comment in comments %}
+        <div
+          style="
+            border-left: 3px solid #007bff;
+            padding-left: 10px;
+            margin: 10px 0;
+          "
+        >
+          <strong>{{ comment.username }}</strong>
+          <small>({{ comment.created_at }})</small>
+          <p>{{ comment.comment_text }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </body>
+</html>

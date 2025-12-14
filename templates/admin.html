@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Administration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='/style.css') }}">
+</head>
+<body>
+    <h1>⚙️ Administration Panel</h1>
+    
+    <a href="/dashboard"> ⬅️ BACK TO DASHBORD </a>
+    
+    <h2>📊 ALL tickets</h2>
+    <table border="1" style="width: 100%;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>TITLE</th>
+                <th>BY</th>
+                <th>STATUS</th>
+                <th>DATE</th>
+                <th>ACTIONS</th>
+                <th>EDIT STATUS</th> 
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket.id }}</td>
+                <td>{{ ticket.title }}</td>
+                <td>{{ ticket.username }}</td>
+                <td> <span class="status-{{ ticket.status.replace(' ', '-') }}"> {{ ticket.status }}</span></td>
+                <td>{{ ticket.created_at }}</td>
+                <td>
+                    <a href="/ticket/{{ ticket.id }}">See</a>
+                </td>
+                <td>
+          
+                    <form action="/update_ticket_status/{{ ticket.id }}" method="post" style="margin: 0;">
+                       <select name="status" onchange="this.form.submit()">    <!--submit formular automaticcaly-->
+                          <option value="open" {% if ticket.status == 'open' %}selected{% endif %}>Open</option>
+                          <option value="in progress" {% if ticket.status == 'in progress' %}selected{% endif %}>In Progress</option>
+                          <option value="resolved" {% if ticket.status == 'resolved' %}selected{% endif %}>Resolved</option>
+                          <option value="closed" {% if ticket.status == 'closed' %}selected{% endif %}>Closed</option>
+                       </select>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <h2>👥 ALL USERS</h2>
+    <table border="1" style="width: 100%; margin-top: 20px;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>USERNAME</th>
+                <th>Rôle</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.role }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

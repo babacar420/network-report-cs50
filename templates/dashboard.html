@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DASHBOARD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='/style.css') }}">
+  </head>
+  <body>
+    <h1>WELCOME {{ username }} !!!</h1>
+
+    <nav>
+      <a href="/logout"> LOGOUT </a> |
+      <a href="/report">📝 REPORT A PROBLEM</a> |
+      <a href="/tickets">📋 VIEW ALL REPORTS</a>
+    </nav>
+    {% if session.get('role') == 'admin' %}
+    <a href="/admin">⚙️ Administration</a> | {% endif %}
+  </body>
+</html>
+

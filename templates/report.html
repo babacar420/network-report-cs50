@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>REPORT A PROBLEM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='/style.css') }}">
+  </head>
+  <body>
+    <h1>📝 Report a network problem!!!</h1>
+
+    <form action="/report" method="post">
+      <div>
+        <label for="title">Problem title :</label>
+        <input type="text" name="title" id="title" required />
+      </div>
+
+      <div>
+        <label for="description">Description :</label>
+        <textarea
+          name="description"
+          id="description"
+          rows="10"
+          required
+        ></textarea>
+      </div>
+      <button type="submit">📤 Send the report</button>
+    </form>
+
+    <p><a href="/dashboard">← Back to the dashboard </a></p>
+  </body>
+</html>
